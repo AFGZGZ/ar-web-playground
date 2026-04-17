@@ -1,6 +1,5 @@
 import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
-import type { GLTF } from "three/examples/jsm/loaders/GLTFLoader.js";
 
 export default class ModelManager {
   private scene: THREE.Scene;
@@ -12,9 +11,15 @@ export default class ModelManager {
     this.loader = new GLTFLoader();
   }
 
-  async load(url: string): Promise<void> {
-    const gltf: GLTF = await this.loader.loadAsync(url);
+  async load(url: string) {
+    const gltf = await this.loader.loadAsync(url);
     this.model = gltf.scene;
+
+    const box = new THREE.Box3().setFromObject(this.model);
+    const size = box.getSize(new THREE.Vector3()).length();
+
+    const scale = 1 / size;
+    this.model.scale.setScalar(scale * 0.5);
   }
 
   place(matrix: THREE.Matrix4 | null) {

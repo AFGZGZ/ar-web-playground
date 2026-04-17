@@ -14,6 +14,7 @@ export default class RendererManager {
     this.renderer.setSize(window.innerWidth, window.innerHeight);
     this.renderer.xr.enabled = true;
     this.renderer.getContext().makeXRCompatible();
+    this.renderer.shadowMap.enabled = true;
   }
 
   getRenderer(): THREE.WebGLRenderer {

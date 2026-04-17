@@ -5,6 +5,6 @@ import react from "@vitejs/plugin-react";
 export default defineConfig({
   plugins: [react()],
   server: {
-    allowedHosts: ["secret-laurel-giggle.ngrok-free.dev"],
+    allowedHosts: ["add ngrok url here for testing"],
   },
 });
